@@ -51,35 +51,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pri);outline-of
 </style></head><body>
 <main id="v"></main>
 <nav><button data-tab="today"><b>📅</b>Today</button><button data-tab="plan"><b>🗓️</b>Plan</button><button data-tab="cards"><b>🃏</b>Cards</button><button data-tab="how"><b>💡</b>How it works</button></nav>
+<script src="plan.js"></script>
 <script src="cards.js"></script>
 <script>
-const PLAN=[
-["2026-11-16",1,"FPGA Unit 1","VC Unit 1 (VM types, emulation, taxonomy). Make cards."],
-["2026-11-17",1,"FPGA Unit 2, part 1","VC Unit 2 (hypervisors, partitioning)"],
-["2026-11-18",1,"FPGA Unit 2, part 2, then recall Unit 1","Python Units 1-2. Write small programs, don't just read."],
-["2026-11-19",1,"FPGA Unit 3 (adders, multipliers, Verilog)","Robotics Unit 1 (anatomy, DOF, gripper force numericals)"],
-["2026-11-20",1,"FPGA Unit 4","Robotics Unit 2 (RR kinematics, transformations, DH)"],
-["2026-11-21",1,"FPGA Unit 5 and leftovers. Verilog/VHDL code drill.","DL Units 1-2 (PCA, SVD, perceptron, regularisation)"],
-["2026-11-22",1,"FPGA second pass: Units 1-2 from a blank page","VC Unit 5 (cloud)"],
-["2026-11-23",1,"FPGA second pass: Units 3-5 and code-writing drill","Python Unit 5, then recap Units 3-4"],
-["2026-11-24",1,"FPGA timed mock, 10:00 to 1:00. Mark it and fix gaps.","Cards only, 30 min"],
-["2026-11-25",1,"Light day: one-page summaries, redraw diagrams. Stop by 6 pm, sleep by 10:30.","None"],
-["2026-11-26",2,"FPGA EXAM 10:00 to 1:00. Rest until 4 pm, then DL Unit 1 numericals.","None","FPGA","10:00-1:00"],
-["2026-11-27",2,"DL Units 2-3 (regularisation, optimisers, CNN and variants)","Python Units 1-2 coding drill"],
-["2026-11-28",2,"DL Unit 4 (CNN architectures, RNN/LSTM, autoencoders, transfer learning). Draw every diagram.","Python Units 3-4 coding"],
-["2026-11-29",2,"DL Unit 5 if any, then 4 timed 16-mark answers","VC Units 3-4 cards"],
-["2026-11-30",2,"Morning: DL weak spots. 2 to 5 pm: DL timed mock.","Python full mock"],
-["2026-12-01",2,"9 to 11:30: DL formula sheet, diagrams, error log. Then stop. DL EXAM 2:00 to 5:00.","6 to 9 pm: Python final consolidation","Deep Learning","2:00-5:00"],
-["2026-12-02",2,"Python recall and a mock until noon, then rest. PYTHON EXAM 2:00 to 5:00.","None","Python","2:00-5:00"],
-["2026-12-03",3,"Robotics Units 1-2 numericals (gripper force, RR kinematics, transformations)","Robotics Unit 3 (sensors, control, vision)"],
-["2026-12-04",3,"Robotics Units 3-4 (control, sensors, adaptive, vision, programming)","VC Units 1-2 recall"],
-["2026-12-05",3,"Numericals marathon, then a 2 to 5 pm Robotics timed mock","VC Unit 5 recall"],
-["2026-12-06",3,"VC: blank-page recall of all five units, plus diagrams","Robotics error log and formulas"],
-["2026-12-07",3,"9 to 11:30: Robotics final look. ROBOTICS EXAM 2:00 to 5:00.","6 to 10 pm: VC unit by unit","Robotics","2:00-5:00"],
-["2026-12-08",3,"Morning: VC cards from Boxes 1-2, then diagrams. VC EXAM 2:00 to 5:00.","None","Virtual Computing","2:00-5:00"]
-].map(a=>({d:a[0],p:a[1],m:a[2],e:a[3],x:a[4],t:a[5]}));
+const PLAN=(window.PLAN||[]).map(a=>({d:a[0],p:a[1],m:a[2],e:a[3],x:a[4],t:a[5]}));
 const EXAMS=[["FPGA","2026-11-26"],["Deep Learning","2026-12-01"],["Python","2026-12-02"],["Robotics","2026-12-07"],["Virtual Computing","2026-12-08"]];
-const PH={1:"Phase 1: FPGA is the main subject, other subjects start in the evenings",2:"Phase 2: Deep Learning, then Python",3:"Phase 3: Robotics, then Virtual Computing"};
+const PH=window.PHASES||{1:"Phase 1",2:"Phase 2",3:"Phase 3"};
 const DECK=window.DECK||[];
 const have=c=>S.cards.some(x=>x.f===c[1]);
 const IV={1:1,2:3,3:7},SUBJ=["FPGA","Deep Learning","Python","Robotics","Virtual Computing"];

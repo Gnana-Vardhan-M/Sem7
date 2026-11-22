@@ -17,3 +17,6 @@ Edit the `PLAN` list near the top of the script in `index.html`. If you change f
 
 ## Updating flashcards
 Cards live in `cards.js` only. To add or change cards, replace just that one file in your repo (Add file > Upload files, same name). Each card is `["Subject","Question","Answer","YYYY-MM-DD"]`; the date is the plan day it should appear. Cards appear in the app automatically on that day, and your progress on existing cards is kept.
+
+## Updating the plan
+The day-by-day plan lives in `plan.js` only. To change the plan, replace just that file in your repo. Tick marks are saved by date, so they stay in place.
