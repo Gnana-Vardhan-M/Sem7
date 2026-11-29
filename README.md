@@ -3,10 +3,8 @@
 Works offline once opened. Your ticks and flashcards are saved on your own device only.
 
 ## Put it on GitHub Pages
-1. Create a new public repository on GitHub (for example `sem7-planner`).
-2. Upload all files in this folder to the repository root (index.html, sw.js, manifest.webmanifest, both icons).
-3. Go to Settings > Pages. Under "Build and deployment" choose "Deploy from a branch", branch `main`, folder `/ (root)`. Save.
-4. After a minute your app is at `https://YOUR-USERNAME.github.io/sem7-planner/`.
+1. Go to Settings > Pages. Under "Build and deployment" choose "Deploy from a branch", branch `main`, folder `/ (root)`. Save.
+2. After a minute your app is at `https://YOUR-USERNAME.github.io/sem7-planner/`.
 
 ## Install on your phone
 - Android (Chrome): open the link, tap the menu, then "Install app".
